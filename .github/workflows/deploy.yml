@@ -1,4 +1,3 @@
-
 name: Deploy Guitar Builder
 
 on:
@@ -17,10 +16,8 @@ concurrency:
 
 jobs:
   build:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,20 +27,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Guitar-Builder-and-Visualizer-react-app-/package-lock.json
 
       - name: Install dependencies
-        working-directory: Guitar-Builder-and-Visualizer-react-app-
         run: npm ci
 
       - name: Build
-        working-directory: Guitar-Builder-and-Visualizer-react-app-
         run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: Guitar-Builder-and-Visualizer-react-app-/dist
+          path: dist
 
       - name: Deploy
         id: deployment
